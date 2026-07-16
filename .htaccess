@@ -1,0 +1,9 @@
+# Force browsers to always revalidate JS/CSS with the server (via ETag/
+# Last-Modified) instead of silently reusing a stale cached copy. Without
+# this, edited admin.js/style.css can keep showing old behavior after a
+# normal reload until the browser's heuristic cache expires.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
